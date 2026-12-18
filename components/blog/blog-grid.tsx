@@ -34,14 +34,12 @@ function BlogCard({
     >
       <Link
         href={`/blog/${post.slug}`}
-        className={`group flex h-full flex-col overflow-hidden border-2 border-foreground/15 bg-card transition-all hover:border-foreground hover:shadow-hard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${large ? "min-h-[320px]" : ""}`}
+        className={`group flex h-full flex-col overflow-hidden rounded-[20px] border border-border/70 bg-card transition-colors hover:border-foreground/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${large ? "min-h-[320px]" : ""}`}
       >
-        {/* Decorative top strip */}
-        <div className="h-1.5 w-full bg-accent" />
 
         <div className="flex flex-1 flex-col p-6">
           {/* Category + read time */}
-          <div className="mb-4 flex items-center gap-2">
+          <div className="mb-3 flex items-center gap-2">
             <Badge variant={CATEGORY_COLORS[post.category]}>
               {post.category}
             </Badge>
@@ -53,7 +51,7 @@ function BlogCard({
 
           {/* Title */}
           <h2
-            className={`font-bold tracking-tight text-foreground/90 transition-colors group-hover:text-accent ${large ? "text-2xl leading-snug sm:text-3xl" : "text-lg leading-snug"}`}
+            className={`font-medium tracking-tight text-foreground decoration-foreground/30 underline-offset-4 group-hover:underline ${large ? "text-2xl leading-snug sm:text-3xl" : "text-lg leading-snug"}`}
           >
             {post.title}
           </h2>
@@ -66,14 +64,14 @@ function BlogCard({
           </p>
 
           {/* Footer */}
-          <div className="mt-5 flex items-center justify-between">
+          <div className="mt-3 flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <Calendar className="h-3.5 w-3.5" />
               {post.date}
             </span>
             <span className="flex items-center gap-1 text-sm font-semibold text-accent opacity-0 transition-opacity group-hover:opacity-100">
               Read more
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-4 w-4 transition-transform" />
             </span>
           </div>
         </div>
@@ -99,10 +97,11 @@ export function BlogGrid({ posts }: { posts: BlogPost[] }) {
           <button
             key={cat}
             onClick={() => setActive(cat)}
-            className={`border-2 px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-all ${
+            aria-pressed={active === cat}
+            className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               active === cat
-                ? "bg-accent text-accent-foreground shadow-sm"
-                : "bg-secondary text-muted-foreground hover:text-foreground"
+                ? "border-transparent bg-foreground/[0.07] text-foreground"
+                : "border-border/70 text-muted-foreground hover:text-foreground"
             }`}
           >
             {cat}

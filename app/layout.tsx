@@ -8,13 +8,16 @@ import { Toaster } from "sonner";
 import { personal, site } from "@/content/portfolio";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+// The homepage only uses Inter. The other three faces are used on the deeper
+// pages, so they are not preloaded on every page (they still self-host).
 const display = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-display",
+  preload: false,
 });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
-// Handwritten accent, used only for the margin notes and the wall cards.
-const hand = Caveat({ subsets: ["latin"], variable: "--font-hand" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", preload: false });
+// Handwritten accent, used only for margin notes on the wall.
+const hand = Caveat({ subsets: ["latin"], variable: "--font-hand", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -54,9 +57,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    // The desktop scene is a daylight one: pink wallpaper, light window.
-    { media: "(prefers-color-scheme: light)", color: "#ffb3d4" },
-    { media: "(prefers-color-scheme: dark)", color: "#ffb3d4" },
+    // Matches the blush background.
+    { media: "(prefers-color-scheme: light)", color: "#fdf7f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#fdf7f9" },
   ],
 };
 

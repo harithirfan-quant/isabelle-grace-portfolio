@@ -1,3 +1,4 @@
+import { Footer } from "@/components/footer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,6 +29,8 @@ export async function generateMetadata({
       description: cs.subtitle,
       url: `${site.url}/case-studies/${cs.slug}`,
       type: "article",
+      // Setting openGraph here replaces the root one, so re-attach the share card.
+      images: ["/opengraph-image"],
     },
   };
 }
@@ -43,16 +46,17 @@ export default function CaseStudyPage({
   const related = getRelatedCaseStudies(params.slug);
 
   return (
-    <main className="pb-24 pt-32">
+    <>
+    <main className="pb-24 pt-24 sm:pt-28">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdScript(caseStudyJsonLd(cs)) }} />
       <div className="container">
         {/* Breadcrumb */}
         <nav className="mb-8 text-sm text-muted-foreground">
-          <Link href="/" className="inline-flex min-h-11 items-center hover:text-foreground transition-colors lg:min-h-0">
+          <Link href="/" className="inline-flex min-h-11 min-w-11 items-center hover:text-foreground transition-colors">
             Home
           </Link>
           <span className="mx-2 text-border">·</span>
-          <Link href="/#projects" className="inline-flex min-h-11 items-center hover:text-foreground transition-colors lg:min-h-0">
+          <Link href="/#projects" className="inline-flex min-h-11 min-w-11 items-center hover:text-foreground transition-colors">
             Projects
           </Link>
           <span className="mx-2 text-border">·</span>
@@ -83,7 +87,7 @@ export default function CaseStudyPage({
           </span>
         </div>
 
-        <h1 className="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">
+        <h1 className="text-balance text-[2rem] font-normal leading-[1.1] tracking-[-0.02em] sm:text-[2.5rem]">
           {cs.title}
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -107,7 +111,7 @@ export default function CaseStudyPage({
       {/* Tools */}
       <section className="container mt-16 max-w-4xl">
         <div className="rounded-2xl border border-border bg-card p-6">
-          <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+          <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
             <Wrench className="h-4 w-4" />
             Tools &amp; Methods
           </h3>
@@ -127,7 +131,7 @@ export default function CaseStudyPage({
       {/* Related case studies */}
       {related.length > 0 && (
         <section className="container mt-12 max-w-4xl">
-          <h3 className="mb-6 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+          <h3 className="mb-6 text-sm font-semibold text-muted-foreground">
             Related Projects
           </h3>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -137,7 +141,7 @@ export default function CaseStudyPage({
                 href={`/case-studies/${r.slug}`}
                 className="group flex flex-col rounded-2xl border border-border bg-card p-5 transition-all hover:border-accent/50 hover:shadow-lg"
               >
-                <Badge variant="accent" className="mb-3 w-fit text-[0.65rem]">
+                <Badge variant="accent" className="mb-3 w-fit text-xs">
                   {r.category}
                 </Badge>
                 <p className="font-semibold text-foreground/90 group-hover:text-accent transition-colors">
@@ -155,5 +159,7 @@ export default function CaseStudyPage({
         </section>
       )}
     </main>
+      <Footer />
+    </>
   );
 }

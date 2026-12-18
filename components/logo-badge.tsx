@@ -32,7 +32,7 @@ export function LogoBadge({
   return (
     <div
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-[2px] border-2 border-foreground/20",
+        "flex shrink-0 items-center justify-center rounded-lg border border-border",
         variant === "wide" ? "h-[72px] w-[132px]" : "h-12 w-12",
         image ? "bg-white p-1.5" : "bg-secondary",
         className
@@ -49,7 +49,7 @@ export function LogoBadge({
           className="h-full w-full object-contain"
         />
       ) : (
-        <span className="font-mono text-sm font-bold text-foreground/70">
+        <span className="text-sm font-semibold text-foreground/70">
           {initials}
         </span>
       )}

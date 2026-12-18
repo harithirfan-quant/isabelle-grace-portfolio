@@ -23,7 +23,7 @@ export function SkillsRadar() {
   const showBars = inWindow || inView;
 
   return (
-    <section id="skills" className="container scroll-mt-20 py-24">
+    <section id="skills" className="container scroll-mt-28 py-12 sm:py-16">
       <SectionHeading
         index="04"
         eyebrow="Skills"
@@ -35,13 +35,13 @@ export function SkillsRadar() {
           {radarSkills.map((skill, i) => (
             <div
               key={skill.subject}
-              className="border-t-2 border-foreground/15 pt-3"
+              className="border-t-2 border-border pt-3"
             >
               <div className="flex items-baseline justify-between gap-3">
                 <p className="text-sm font-semibold leading-tight text-foreground">
                   {skill.subject}
                 </p>
-                <p className="shrink-0 font-mono text-xs font-bold text-accent">
+                <p className="shrink-0 text-xs font-bold text-accent">
                   {skill.A}
                 </p>
               </div>
@@ -62,7 +62,7 @@ export function SkillsRadar() {
         </div>
       </div>
 
-      <p className="mt-6 text-center font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+      <p className="mt-6 text-center text-xs text-muted-foreground">
         Based on certifications, projects, and real-world experience
       </p>
     </section>

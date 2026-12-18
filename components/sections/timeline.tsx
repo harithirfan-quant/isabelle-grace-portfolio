@@ -8,7 +8,7 @@ import { timeline } from "@/content/portfolio";
 
 export function Timeline() {
   return (
-    <section id="highlights" className="container scroll-mt-20 py-24">
+    <section id="highlights" className="container scroll-mt-28 py-12 sm:py-16">
       <SectionHeading
         index="07"
         eyebrow="Highlights"
@@ -16,7 +16,7 @@ export function Timeline() {
         description="The moments that shaped the path, roughly newest first."
       />
 
-      <div className="relative mx-auto mt-14 max-w-4xl">
+      <div className="relative mt-14 max-w-4xl">
         {/* The full milestone reel is several screens long on a phone. */}
         <MobileCollapse count={timeline.length} noun="milestones">
         {/* center line (desktop) / left line (mobile) */}
@@ -48,7 +48,7 @@ export function Timeline() {
               >
                 {/* numbered marker on the line, in order */}
                 <span
-                  className={`absolute z-10 flex h-7 w-7 items-center justify-center border-2 border-background bg-accent font-mono text-[0.65rem] font-bold text-accent-foreground top-6 left-[2px] ${
+                  className={`absolute z-10 flex h-7 w-7 items-center justify-center rounded-full border border-border/70 bg-card text-xs tabular-nums text-muted-foreground top-6 left-[2px] ${
                     left
                       ? "md:top-7 md:left-auto md:right-[-38px]"
                       : "md:top-[92px] md:left-[-38px]"
@@ -67,7 +67,7 @@ export function Timeline() {
                     ease: "easeOut",
                     delay: (i % 2) * 0.08,
                   }}
-                  className="relative overflow-hidden border-2 border-foreground/15 bg-card transition-colors hover:border-foreground"
+                  className="relative overflow-hidden border border-border bg-card transition-colors hover:border-border overflow-hidden rounded-[20px]"
                 >
                   {/* image only when there is one; text-only cards stay compact */}
                   {item.image && (
@@ -95,13 +95,13 @@ export function Timeline() {
                   )}
 
                   <div className="p-5">
-                    <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-widest text-accent">
+                    <p className="text-xs font-semibold text-accent">
                       {item.date}
                     </p>
-                    <h3 className="mt-2 font-display text-lg font-bold leading-snug">
+                    <h3 className="mt-2 font-display text-lg font-semibold leading-snug">
                       {item.title}
                     </h3>
-                    <p className="mt-0.5 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                    <p className="mt-0.5 text-xs text-muted-foreground">
                       {item.org}
                     </p>
                     <p className="mt-3 text-sm leading-relaxed text-foreground/80">
@@ -110,8 +110,8 @@ export function Timeline() {
                   </div>
 
                   {item.gallery && item.gallery.length > 0 && (
-                    <div className="border-t border-foreground/10 p-5 pt-4">
-                      <p className="mb-3 font-mono text-[0.65rem] font-semibold uppercase tracking-widest text-muted-foreground">
+                    <div className="border-t border-border p-5 pt-4">
+                      <p className="mb-3 text-xs font-semibold text-muted-foreground">
                         Session photos · Apr + Jun 2026
                       </p>
                       <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-1">
@@ -123,7 +123,7 @@ export function Timeline() {
                             rel="noreferrer"
                             className="group snap-start shrink-0"
                           >
-                            <div className="relative h-20 w-28 overflow-hidden border-2 border-foreground/15 transition-colors group-hover:border-accent">
+                            <div className="relative h-20 w-28 overflow-hidden border border-border transition-colors group-hover:border-accent overflow-hidden rounded-[20px]">
                               <Image
                                 src={src}
                                 alt={`${item.title} session photo`}

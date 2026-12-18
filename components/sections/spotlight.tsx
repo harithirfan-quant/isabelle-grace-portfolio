@@ -32,7 +32,7 @@ export function Spotlight() {
         {aiInternship.company && (
           <div className="mb-6">
             {aiInternship.companyLogo ? (
-              <span className="inline-flex h-12 items-center rounded-[2px] border-2 border-foreground/20 bg-white px-3">
+              <span className="inline-flex h-12 items-center rounded-[2px] border border-border bg-white px-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={aiInternship.companyLogo}
@@ -41,21 +41,21 @@ export function Spotlight() {
                 />
               </span>
             ) : (
-              <p className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
+              <p className=" text-sm text-muted-foreground">
                 {aiInternship.company}
               </p>
             )}
           </div>
         )}
 
-        <div className="border-t-2 border-foreground/15">
+        <div className="border-t border-border">
           {items.map((item: DailyWorkItem, i) => {
             const isOpen = open === i;
             const panelId = `spotlight-panel-${i}`;
             const buttonId = `spotlight-button-${i}`;
 
             return (
-              <div key={i} className="border-b-2 border-foreground/15">
+              <div key={i} className="border-b border-border">
                 <h3 className="m-0">
                   <button
                     id={buttonId}
@@ -67,12 +67,12 @@ export function Spotlight() {
                   >
                     <span className="min-w-0 flex-1">
                       {item.time && (
-                        <span className="block font-mono text-[0.65rem] uppercase tracking-widest text-accent">
-                          {"// "}
+                        <span className="block text-xs text-accent">
+                          
                           {item.time}
                         </span>
                       )}
-                      <span className="mt-1 block font-display text-base font-bold leading-tight tracking-tight sm:text-lg">
+                      <span className="mt-1 block font-display text-base font-semibold leading-tight tracking-tight sm:text-lg">
                         {item.title}
                       </span>
                     </span>
@@ -103,7 +103,7 @@ export function Spotlight() {
                         {item.tools.map((tool) => (
                           <span
                             key={tool}
-                            className="border border-foreground/20 px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider text-muted-foreground"
+                            className="border border-border px-2 py-0.5 text-xs text-muted-foreground rounded-full"
                           >
                             {tool}
                           </span>

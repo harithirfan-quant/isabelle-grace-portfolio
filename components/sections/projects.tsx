@@ -48,8 +48,7 @@ function FeaturedProject({
 
   return (
     <motion.div
-      whileHover={{ y: -4 }}
-      className="group overflow-hidden border-2 border-foreground/15 bg-card transition-all hover:border-foreground hover:shadow-hard"
+      className="group overflow-hidden rounded-[20px] border border-border/70 bg-card transition-colors hover:border-foreground/25"
     >
       {/* Preview; links straight to the live demo when one exists */}
       {hasUrl ? (
@@ -58,18 +57,18 @@ function FeaturedProject({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Open the ${project.title} live demo`}
-          className={`relative flex items-center justify-center overflow-hidden border-b-2 border-foreground/15 bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
+          className={`relative flex items-center justify-center overflow-hidden border-b-2 border-border bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
             project.image ? "aspect-[16/10]" : "aspect-[16/8]"
           }`}
         >
           {preview}
-          <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center border-2 border-foreground bg-background text-foreground transition-transform group-hover:rotate-45">
+          <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center border border-foreground bg-background text-foreground transition-transform group-hover:rotate-45">
             <ArrowUpRight className="h-5 w-5" />
           </span>
         </a>
       ) : (
         <div
-          className={`relative flex items-center justify-center overflow-hidden border-b-2 border-foreground/15 bg-secondary ${
+          className={`relative flex items-center justify-center overflow-hidden border-b-2 border-border bg-secondary ${
             project.image ? "aspect-[16/10]" : "aspect-[16/8]"
           }`}
         >
@@ -79,8 +78,8 @@ function FeaturedProject({
 
       <div className="p-6">
         <div className="flex items-center gap-3">
-          <h3 className="font-display text-xl font-bold">{project.title}</h3>
-          <span className="border border-accent bg-accent px-2 py-0.5 font-mono text-[0.6rem] font-semibold uppercase tracking-widest text-accent-foreground">
+          <h3 className="font-display text-xl font-semibold">{project.title}</h3>
+          <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-xs text-[hsl(338_72%_36%)] dark:text-accent">
             Featured
           </span>
         </div>
@@ -92,7 +91,7 @@ function FeaturedProject({
           {project.tags.map((t) => (
             <span
               key={t}
-              className="border border-foreground/20 px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider text-muted-foreground"
+              className="border border-border px-2 py-0.5 text-xs text-muted-foreground rounded-full"
             >
               {t}
             </span>
@@ -105,7 +104,7 @@ function FeaturedProject({
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-sm font-semibold uppercase lg:min-h-0 tracking-widest text-accent hover:underline"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold lg:min-h-0 text-accent hover:underline"
             >
               <ExternalLink className="h-4 w-4" />
               Live Demo
@@ -147,15 +146,15 @@ export function Projects() {
   const otherCaseStudies = caseStudies.filter((cs) => !featuredTitles.has(cs.projectSlug));
 
   return (
-    <section id="projects" className="container scroll-mt-20 py-24">
+    <section id="projects" className="container scroll-mt-28 py-12 sm:py-16">
       <SectionHeading
         index="10"
         eyebrow="Projects"
-        title="Things I've built"
-        description="What each one does, and where it lives."
+        title="Team projects"
+        description="Projects I worked on with the team, and where each one lives."
       />
 
-      <div className="mx-auto mt-12 max-w-4xl space-y-6">
+      <div className="mt-10 grid items-start gap-x-5 gap-y-8 md:grid-cols-2">
         {shown.map((project, i) => (
           <Reveal key={project.title} delay={i * 0.08}>
             <FeaturedProject
@@ -174,21 +173,21 @@ export function Projects() {
               <Reveal key={cs.slug} delay={0.1 + i * 0.05}>
                 <Link
                   href={`/case-studies/${cs.slug}`}
-                  className="group flex h-full flex-col border-2 border-foreground/15 bg-card p-5 transition-all hover:border-foreground hover:shadow-hard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="group flex h-full flex-col border border-border bg-card p-5 transition-all hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent overflow-hidden rounded-[20px]"
                 >
                   <div className="mb-3 flex items-center justify-between">
-                    <span className="border border-foreground/20 px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider text-muted-foreground">
+                    <span className="border border-border px-2 py-0.5 text-xs text-muted-foreground rounded-full">
                       {cs.category}
                     </span>
                     <ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-hover:text-accent" />
                   </div>
-                  <h3 className="font-display text-base font-bold text-foreground/90 transition-colors group-hover:text-accent">
+                  <h3 className="font-display text-base font-semibold text-foreground/90 transition-colors group-hover:text-accent">
                     {cs.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-2">
                     {cs.subtitle}
                   </p>
-                  <span className="mt-4 font-mono text-xs font-semibold uppercase tracking-widest text-accent opacity-0 transition-opacity group-hover:opacity-100">
+                  <span className="mt-4 text-xs font-semibold text-accent opacity-0 transition-opacity group-hover:opacity-100">
                     Read case study
                   </span>
                 </Link>
@@ -199,7 +198,7 @@ export function Projects() {
 
         {/* Coming soon */}
         <Reveal delay={0.2}>
-          <div className="flex flex-col items-center justify-between gap-4 border-2 border-dashed border-foreground/25 bg-secondary/30 p-6 text-center sm:flex-row sm:text-left">
+          <div className="flex flex-col items-center justify-between gap-4 border border-dashed border-border bg-secondary/30 p-6 text-center sm:flex-row sm:text-left overflow-hidden rounded-[20px]">
             <div>
               <h3 className="font-display text-lg font-bold">
                 More projects coming soon

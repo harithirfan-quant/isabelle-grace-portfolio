@@ -1,98 +1,62 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { useTheme } from "next-themes";
 import Link from "next/link";
-import {
-  Linkedin,
-  Instagram,
-  Mail,
-  ArrowUp,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { personal, resume } from "@/content/portfolio";
-import { links, openExternal, openResume, scrollToSection } from "@/lib/actions";
+import { personal, resume, socials } from "@/content/portfolio";
+
+const SOCIAL_PROFILES = [
+  { label: "LinkedIn", url: socials.linkedin },
+  { label: "Instagram", url: socials.instagram },
+];
+
+const link =
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 underline decoration-foreground/20 underline-offset-4 transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+function ThemeLink() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const dark = mounted && resolvedTheme === "dark";
+  return (
+    <button type="button" onClick={() => setTheme(dark ? "light" : "dark")} className={link}>
+      {dark ? "Light mode" : "Dark mode"}
+    </button>
+  );
+}
 
 export function Footer() {
   return (
-    <footer className="border-t-2 border-foreground">
-      <div className="container py-14">
-        <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
-          <div>
-            <p className="flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight">
-              <span className="h-3 w-3 bg-accent" aria-hidden />
-              {personal.preferredName}
-            </p>
-            <p className="mt-3 max-w-xs font-mono text-xs leading-relaxed text-muted-foreground">
-              {personal.title}
-            </p>
-          </div>
-
-          <div>
-            <p className="eyebrow text-muted-foreground">Elsewhere</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="LinkedIn"
-                onClick={() => openExternal(links.linkedin)}
-              >
-                <Linkedin className="h-5 w-5" />
-              </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Instagram"
-                onClick={() => openExternal(links.instagram)}
-              >
-                <Instagram className="h-5 w-5" />
-              </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Email"
-                onClick={() => openExternal(links.mailto)}
-              >
-                <Mail className="h-5 w-5" />
-              </Button>
-            </div>
-          </div>
-
-          <div className="md:text-right">
-            <p className="eyebrow text-muted-foreground">Site</p>
-            <div className="mt-4 flex flex-col items-start md:items-end md:gap-2">
-              <Link
-                href="/blog"
-                className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground lg:min-h-0"
-              >
-                Blog
-              </Link>
-              {resume.available && (
-                <button
-                  onClick={openResume}
-                  className="inline-flex min-h-11 items-center text-left font-mono text-xs uppercase tracking-widest text-accent transition-colors hover:underline lg:min-h-0"
-                >
-                  Resume, updated {resume.lastUpdated}
-                </button>
-              )}
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Back to top"
-                className="md:mt-1"
-                onClick={() => scrollToSection("hero")}
-              >
-                <ArrowUp className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-col gap-2 border-t-2 border-foreground/15 pt-6 font-mono text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {personal.fullName}
-          </p>
-          {resume.available && <p>Resume updated {resume.lastUpdated}</p>}
-        </div>
-      </div>
+    <footer className="container pb-10 pt-16 text-[13px] leading-relaxed text-muted-foreground">
+      <ul className="-ml-2 flex flex-wrap gap-x-1 text-sm" aria-label="Site and profiles">
+        <li>
+          <Link href="/" className={link}>
+            Home
+          </Link>
+        </li>
+        {resume.available ? (
+        <li>
+          <a href={resume.file} target="_blank" rel="noopener noreferrer" className={link}>
+            Resume
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+        ) : null}
+        {SOCIAL_PROFILES.map((p) => (
+          <li key={p.label}>
+            <a href={p.url} target="_blank" rel="noopener noreferrer" className={link}>
+              {p.label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <ThemeLink />
+        </li>
+      </ul>
+      <p className="mt-3">
+        © {new Date().getFullYear()} {personal.fullName}
+      </p>
     </footer>
   );
 }
