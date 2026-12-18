@@ -11,7 +11,7 @@ import { links, openExternal, openResume } from "@/lib/actions";
 
 export function About() {
   return (
-    <section id="about" className="container scroll-mt-20 py-24">
+    <section id="about" className="container scroll-mt-28 py-12 sm:py-16">
       <SectionHeading
         index="01"
         eyebrow="About"
@@ -22,7 +22,7 @@ export function About() {
       <div className="mt-14 grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr]">
         {/* Portrait */}
         <Reveal className="lg:sticky lg:top-24">
-          <div className="border-2 border-foreground bg-secondary shadow-hard">
+          <div className="border border-border bg-secondary overflow-hidden rounded-[20px]">
             <div className="relative aspect-[4/5] w-full overflow-hidden">
               {/* EDIT THIS: set personal.photo in content/portfolio.ts to
                  your photo (or drop it in /public and reference it there).
@@ -41,10 +41,10 @@ export function About() {
               )}
             </div>
           </div>
-          <div className="mt-4 grid grid-cols-2 border-2 border-foreground font-mono">
+          <div className="mt-4 grid grid-cols-2 border border-foreground">
             <div className="border-r-2 border-foreground p-3">
               <p className="text-lg font-bold leading-none">{personal.gpa}</p>
-              <p className="mt-1.5 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+              <p className="mt-1.5 text-xs text-muted-foreground">
                 CGPA
               </p>
             </div>
@@ -52,7 +52,7 @@ export function About() {
               <p className="text-lg font-bold leading-none text-accent">
                 Dean&apos;s Award
               </p>
-              <p className="mt-1.5 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+              <p className="mt-1.5 text-xs text-muted-foreground">
                 3.95 · Sem 1 2025
               </p>
             </div>
@@ -75,13 +75,13 @@ export function About() {
           {/* Milestones */}
           <div className="mt-12">
             <h3 className="eyebrow text-foreground/60">Milestones</h3>
-            <ol className="mt-5 divide-y-2 divide-foreground/10 border-y-2 border-foreground/15">
+            <ol className="mt-5 divide-y-2 divide-foreground/10 border-y-2 border-border">
               {about.milestones.map((m, i) => (
                 <li
                   key={i}
                   className="group flex items-baseline gap-5 py-4 transition-colors hover:bg-secondary/60"
                 >
-                  <span className="w-7 shrink-0 font-mono text-sm font-bold text-accent">
+                  <span className="w-7 shrink-0 text-sm font-bold text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <p className="text-sm leading-relaxed text-foreground/85">
@@ -101,7 +101,7 @@ export function About() {
               {about.skillTags.map((tag) => (
                 <span
                   key={tag}
-                  className="border-2 border-foreground/20 bg-background px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-wider text-foreground/80 transition-colors hover:border-accent hover:text-accent"
+                  className="border border-border bg-background px-3 py-1.5 text-xs text-foreground/80 transition-colors hover:border-accent hover:text-accent rounded-full"
                 >
                   {tag}
                 </span>

@@ -43,7 +43,7 @@ function previewFor(item: PressMention): string | null {
 
 export function Press() {
   return (
-    <section id="press" className="container scroll-mt-20 py-24">
+    <section id="press" className="container scroll-mt-28 py-12 sm:py-16">
       <SectionHeading
         index="03"
         eyebrow="Press"
@@ -51,7 +51,7 @@ export function Press() {
         description="Media mentions, roughly newest first. Source links land here as coverage is confirmed."
       />
 
-      <div className="mx-auto mt-12 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {press.map((item, i) => {
           const Icon = TYPE_ICON[item.type] ?? Globe;
           const hasUrl = Boolean(item.url);
@@ -76,7 +76,7 @@ export function Press() {
               <div className="press-thumb relative aspect-[16/9] w-full overflow-hidden bg-muted">
                 {preview}
                 {/* outlet strip */}
-                <div className="absolute bottom-0 left-0 right-0 flex items-center gap-1.5 bg-foreground px-2.5 py-1.5 text-[0.65rem] font-medium uppercase tracking-widest text-background">
+                <div className="absolute bottom-0 left-0 right-0 flex items-center gap-1.5 bg-foreground px-2.5 py-1.5 text-xs font-medium text-background">
                   <Icon className="h-3 w-3 text-accent" />
                   <span className="truncate">{item.outlet}</span>
                 </div>
@@ -89,17 +89,17 @@ export function Press() {
                 </p>
                 <div className="mt-auto pt-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="border border-foreground/20 px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider text-muted-foreground">
+                    <span className="border border-border px-2 py-0.5 text-xs text-muted-foreground">
                       {item.event}
                     </span>
-                    <span className="font-mono text-xs text-muted-foreground">
+                    <span className=" text-xs text-muted-foreground">
                       {item.date}
                     </span>
                   </div>
                   {hasUrl && (
-                    <span className="mt-3 inline-flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-accent">
                       Read
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform" />
                     </span>
                   )}
                 </div>
@@ -114,12 +114,12 @@ export function Press() {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full cursor-pointer flex-col border-2 border-foreground/15 bg-card transition-all hover:border-foreground hover:shadow-hard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="group flex h-full cursor-pointer flex-col border border-border bg-card transition-all hover:border-foreground hover:shadow-hard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {body}
                 </a>
               ) : (
-                <div className="group flex h-full flex-col border-2 border-foreground/15 bg-card">
+                <div className="group flex h-full flex-col border border-border bg-card">
                   {body}
                 </div>
               )}

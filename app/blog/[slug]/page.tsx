@@ -1,3 +1,4 @@
+import { Footer } from "@/components/footer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -44,7 +45,8 @@ export default function BlogPostPage({
   const related = getRelatedPosts(params.slug, 2);
 
   return (
-    <main className="container pb-24 pt-32">
+    <>
+    <main className="container pb-24 pt-24 sm:pt-28">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdScript(blogPostJsonLd(post)) }} />
       {/* Back link */}
       <Link
@@ -70,12 +72,12 @@ export default function BlogPostPage({
         </div>
 
         {/* Title */}
-        <h1 className="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
+        <h1 className="text-balance text-[2rem] font-normal leading-[1.1] tracking-[-0.02em] sm:text-[2.5rem]">
           {post.title}
         </h1>
 
         {/* Excerpt / lede */}
-        <p className="mt-6 text-lg leading-relaxed text-muted-foreground border-l-2 border-accent pl-4">
+        <p className="mt-6 text-lg leading-relaxed text-muted-foreground border-l border-accent pl-4">
           {post.excerpt}
         </p>
 
@@ -96,7 +98,7 @@ export default function BlogPostPage({
               return (
                 <h2
                   key={i}
-                  className="pt-4 text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+                  className="pt-4 text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
                 >
                   {block.content}
                 </h2>
@@ -136,7 +138,7 @@ export default function BlogPostPage({
       {related.length > 0 && (
         <section className="mx-auto mt-20 max-w-2xl">
           <div className="mb-8 h-px w-full bg-border" />
-          <h3 className="mb-6 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+          <h3 className="mb-6 text-sm font-semibold text-muted-foreground">
             Continue reading
           </h3>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -147,7 +149,7 @@ export default function BlogPostPage({
                 className="group flex items-start justify-between gap-4 rounded-xl border border-border bg-card p-5 transition-all hover:border-accent/50 hover:shadow-md"
               >
                 <div className="min-w-0">
-                  <Badge variant="mono" className="mb-2 text-[0.65rem]">
+                  <Badge variant="mono" className="mb-2 text-xs">
                     {p.category}
                   </Badge>
                   <p className="text-sm font-semibold leading-snug text-foreground/90 group-hover:text-accent transition-colors">
@@ -155,7 +157,7 @@ export default function BlogPostPage({
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">{p.date}</p>
                 </div>
-                <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-accent" />
+                <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:text-accent" />
               </Link>
             ))}
           </div>
@@ -173,5 +175,7 @@ export default function BlogPostPage({
         </Link>
       </div>
     </main>
+      <Footer />
+    </>
   );
 }

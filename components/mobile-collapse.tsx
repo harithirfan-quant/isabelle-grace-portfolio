@@ -33,7 +33,7 @@ export function MobileCollapse({
       <div className="mobile-collapse-body">{children}</div>
       <button
         type="button"
-        className="mobile-collapse-toggle mt-5 w-full items-center justify-center gap-2 border-2 border-foreground bg-background px-4 py-3 font-mono text-xs font-semibold uppercase tracking-widest shadow-hard focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="mobile-collapse-toggle mt-5 w-full items-center justify-center gap-2 border border-border bg-background px-4 py-3 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-full"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >

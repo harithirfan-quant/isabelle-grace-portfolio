@@ -20,9 +20,9 @@ function MetricCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1, duration: 0.4 }}
-      className="border-2 border-foreground/15 bg-card p-6 text-center"
+      className="border border-border bg-card p-6 text-center overflow-hidden rounded-[20px]"
     >
-      <p className="text-3xl font-extrabold tracking-tight text-accent sm:text-4xl">
+      <p className="text-3xl font-semibold tracking-tight text-accent sm:text-4xl">
         {metric.value}
       </p>
       <p className="mt-1 text-sm font-semibold text-foreground/90">{metric.label}</p>
@@ -68,7 +68,7 @@ export function CaseStudyClient({ cs }: { cs: CaseStudy }) {
         {/* Sticky TOC (desktop) */}
         <aside className="hidden lg:block">
           <div className="sticky top-24 w-40 space-y-1">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+            <p className="mb-3 text-xs font-semibold text-muted-foreground">
               Contents
             </p>
             {SECTIONS.map((section) => {
@@ -94,13 +94,13 @@ export function CaseStudyClient({ cs }: { cs: CaseStudy }) {
         <div className="min-w-0 flex-1 space-y-16">
           {/* Overview */}
           <section id="overview" className="scroll-mt-28">
-            <h2 className="mb-5 text-2xl font-bold tracking-tight">Overview</h2>
+            <h2 className="mb-5 text-2xl font-semibold tracking-tight">Overview</h2>
             <p className="text-base leading-relaxed text-foreground/85">{cs.overview}</p>
           </section>
 
           {/* Challenge */}
           <section id="challenge" className="scroll-mt-28">
-            <h2 className="mb-5 text-2xl font-bold tracking-tight">{cs.challenge.title}</h2>
+            <h2 className="mb-5 text-2xl font-semibold tracking-tight">{cs.challenge.title}</h2>
             <div className="space-y-4">
               {cs.challenge.content.map((para, i) => (
                 <motion.p
@@ -119,7 +119,7 @@ export function CaseStudyClient({ cs }: { cs: CaseStudy }) {
 
           {/* Approach */}
           <section id="approach" className="scroll-mt-28">
-            <h2 className="mb-5 text-2xl font-bold tracking-tight">{cs.approach.title}</h2>
+            <h2 className="mb-5 text-2xl font-semibold tracking-tight">{cs.approach.title}</h2>
             <ol className="space-y-5">
               {cs.approach.content.map((step, i) => (
                 <motion.li
@@ -130,7 +130,7 @@ export function CaseStudyClient({ cs }: { cs: CaseStudy }) {
                   transition={{ delay: i * 0.08, duration: 0.4 }}
                   className="flex gap-4"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center border-2 border-foreground/25 bg-secondary font-mono text-sm font-bold text-accent">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-border bg-secondary text-sm font-semibold text-accent rounded-full">
                     {i + 1}
                   </span>
                   <p className="pt-0.5 text-base leading-relaxed text-foreground/85">{step}</p>
@@ -141,7 +141,7 @@ export function CaseStudyClient({ cs }: { cs: CaseStudy }) {
 
           {/* Metrics */}
           <section id="metrics" className="scroll-mt-28">
-            <h2 className="mb-6 text-2xl font-bold tracking-tight">Key Metrics</h2>
+            <h2 className="mb-6 text-2xl font-semibold tracking-tight">Key Metrics</h2>
             <div className="grid gap-4 sm:grid-cols-3">
               {cs.metrics.map((m, i) => (
                 <MetricCard key={m.label} metric={m} index={i} />
@@ -151,7 +151,7 @@ export function CaseStudyClient({ cs }: { cs: CaseStudy }) {
 
           {/* Lessons */}
           <section id="lessons" className="scroll-mt-28">
-            <h2 className="mb-6 text-2xl font-bold tracking-tight">Lessons Learned</h2>
+            <h2 className="mb-6 text-2xl font-semibold tracking-tight">Lessons Learned</h2>
             <div className="space-y-3">
               {cs.lessons.map((lesson, i) => (
                 <motion.div
@@ -160,7 +160,7 @@ export function CaseStudyClient({ cs }: { cs: CaseStudy }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.07, duration: 0.35 }}
-                  className="flex items-start gap-3 border-2 border-foreground/15 bg-card p-4"
+                  className="flex items-start gap-3 border border-border bg-card p-4 overflow-hidden rounded-[20px]"
                 >
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                   <p className="text-sm leading-relaxed text-foreground/85">{lesson}</p>

@@ -1,15 +1,14 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Navbar } from "@/components/navbar";
+import { FloatingNav } from "@/components/home/mac/floating-nav";
 
 /**
  * Route-aware chrome.
  *
- * The homepage is a desktop scene with its own menubar, so the standard site
- * navbar would double up. Every OTHER route (blog, case studies, 404) keeps
- * normal site chrome, because a fake operating system around an article helps
- * nobody.
+ * The homepage is a desktop scene with its own menubar and brings in the
+ * floating pills itself once you scroll. Every other route shows the same
+ * pills from the top of the page.
  */
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -17,7 +16,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      {!isDesk && <Navbar />}
+      {!isDesk && <FloatingNav always />}
       {children}
     </>
   );

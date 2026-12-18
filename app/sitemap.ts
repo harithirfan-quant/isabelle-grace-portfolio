@@ -28,6 +28,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    // The deeper pages that hold everything the old long homepage showed.
+    ...["/projects", "/wins", "/experience"].map((path) => ({
+      url: `${site.url}${path}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     {
       url: `${site.url}/blog`,
       lastModified: now,

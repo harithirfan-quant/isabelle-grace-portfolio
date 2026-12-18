@@ -9,7 +9,7 @@ import { openResume } from "@/lib/actions";
 
 export function Experience() {
   return (
-    <section id="experience" className="container scroll-mt-20 py-24">
+    <section id="experience" className="container scroll-mt-28 py-12 sm:py-16">
       <SectionHeading
         index="05"
         eyebrow="Experience"
@@ -17,10 +17,10 @@ export function Experience() {
         description="Roles in order, with the numbers that matter."
       />
 
-      <div className="mx-auto mt-12 max-w-3xl border-t-2 border-foreground/15">
+      <div className="mx-auto mt-12 max-w-3xl border-t-2 border-border">
         {experience.map((job, i) => (
           <Reveal key={i} delay={i * 0.04}>
-            <div className="grid gap-4 border-b-2 border-foreground/15 py-6 transition-colors hover:bg-secondary/50 sm:grid-cols-[64px_1fr] sm:gap-6">
+            <div className="grid gap-4 border-b-2 border-border py-6 transition-colors hover:bg-secondary/50 sm:grid-cols-[64px_1fr] sm:gap-6">
               <LogoBadge name={job.company} className="sm:mt-1" />
 
               <div className="min-w-0">
@@ -28,12 +28,12 @@ export function Experience() {
                   <h3 className="font-display text-lg font-bold leading-tight">
                     {job.role}
                   </h3>
-                  <span className="shrink-0 font-mono text-xs text-muted-foreground">
+                  <span className="shrink-0 text-xs text-muted-foreground">
                     {job.dates}
                   </span>
                 </div>
 
-                <p className="mt-1 font-mono text-xs uppercase tracking-widest text-accent">
+                <p className="mt-1 text-xs text-accent">
                   {job.company}
                   {job.type ? ` · ${job.type}` : ""}
                   {job.location ? ` · ${job.location}` : ""}
@@ -44,7 +44,7 @@ export function Experience() {
                 </p>
 
                 {job.certificate && (
-                  <p className="mt-3 font-mono text-xs text-muted-foreground">
+                  <p className="mt-3 text-xs text-muted-foreground">
                     {"// "}
                     {job.certificate}
                   </p>
@@ -54,7 +54,7 @@ export function Experience() {
                   {job.skills.map((s) => (
                     <span
                       key={s}
-                      className="border border-foreground/20 px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider text-muted-foreground"
+                      className="border border-border px-2 py-0.5 text-xs text-muted-foreground"
                     >
                       {s}
                     </span>
@@ -70,7 +70,7 @@ export function Experience() {
         {resume.available && (
           <button
             onClick={openResume}
-            className="inline-flex min-h-11 items-center gap-2 font-mono text-sm font-semibold uppercase lg:min-h-0 tracking-widest text-accent underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold lg:min-h-0 text-accent underline-offset-4 hover:underline"
           >
             <FileText className="h-4 w-4" />
             Full resume, updated {resume.lastUpdated}
