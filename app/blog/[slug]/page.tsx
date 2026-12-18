@@ -29,6 +29,8 @@ export async function generateMetadata({
       type: "article",
       publishedTime: monthToIso(post.date),
       authors: [site.url],
+      // Setting openGraph here replaces the root one, so re-attach the share card.
+      images: ["/opengraph-image"],
     },
   };
 }
