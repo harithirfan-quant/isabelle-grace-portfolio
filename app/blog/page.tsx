@@ -16,6 +16,8 @@ export const metadata: Metadata = {
       "Reflections on strategy, leadership, and project work from an International Business student at UniMAP.",
     url: `${site.url}/blog`,
     type: "website",
+    // Setting openGraph here replaces the root one, so re-attach the share card.
+    images: ["/opengraph-image"],
   },
 };
 
