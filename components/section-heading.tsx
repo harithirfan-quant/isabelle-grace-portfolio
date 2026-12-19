@@ -23,18 +23,10 @@ export function SectionHeading({
         className
       )}
     >
-      {eyebrow && (
-        <p className="eyebrow flex items-center gap-3 text-foreground/60">
-          {index && <span className="text-accent">{index}</span>}
-          <span className="h-px w-8 bg-foreground/40" aria-hidden />
-          {eyebrow}
-        </p>
-      )}
-      <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
-        {title}
-      </h2>
+      {eyebrow && <p className="text-sm font-medium text-muted-foreground">{eyebrow}</p>}
+      <h2 className="mt-2 text-2xl font-medium tracking-[-0.01em] sm:text-[2rem] sm:leading-tight">{title}</h2>
       {description && (
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <p className="mt-3 text-[17px] leading-relaxed text-muted-foreground">
           {description}
         </p>
       )}

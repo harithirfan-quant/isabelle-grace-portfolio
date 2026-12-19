@@ -27,7 +27,7 @@ export function Hero() {
             <motion.p
               {...fadeUp}
               transition={{ duration: 0.4 }}
-              className="eyebrow flex items-center gap-3 text-foreground/60"
+              className="eyebrow flex items-center gap-3 text-muted-foreground"
             >
               <span className="h-2.5 w-2.5 bg-accent" aria-hidden />
               Open to internships · {personal.location}
@@ -36,7 +36,7 @@ export function Hero() {
             <motion.h1
               {...fadeUp}
               transition={{ duration: 0.5, delay: 0.05 }}
-              className="mt-8 text-6xl font-bold leading-[0.92] tracking-tight sm:text-8xl"
+              className="mt-8 text-6xl font-semibold leading-[0.92] tracking-tight sm:text-8xl"
             >
               {personal.preferredName.split(" ")[0]}
               <br />
@@ -55,7 +55,7 @@ export function Hero() {
             <motion.p
               {...fadeUp}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-4 max-w-xl font-mono text-sm leading-relaxed text-muted-foreground"
+              className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground"
             >
               {personal.tagline}
             </motion.p>
@@ -64,7 +64,7 @@ export function Hero() {
             <motion.div
               {...fadeUp}
               transition={{ duration: 0.5, delay: 0.28 }}
-              className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-2 border-y-2 border-foreground/15 py-3 font-mono text-xs uppercase tracking-wider text-foreground/70"
+              className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-2 border-y border-border py-3 text-xs text-foreground/70"
             >
               {hero.socialProof.map((item, i) => (
                 <React.Fragment key={item}>
@@ -117,7 +117,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mx-auto w-full max-w-sm"
           >
-            <div className="border-2 border-foreground bg-secondary shadow-hard-accent">
+            <div className="border border-border bg-secondary overflow-hidden rounded-[20px]">
               <div className="relative aspect-[4/5] w-full overflow-hidden">
                 {/* EDIT THIS: set personal.photo in content/portfolio.ts to
                     your photo (or drop it in /public and reference it there).

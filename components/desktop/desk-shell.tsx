@@ -220,9 +220,9 @@ export function DeskShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="desk-field mobile-shell flex h-[100dvh] flex-col max-[900px]:h-auto max-[900px]:min-h-[100svh]">
       {/* ---------------- menubar ---------------- */}
-      <div className="mobile-menubar relative z-40 flex shrink-0 items-center gap-4 border-b-2 border-foreground bg-white/90 px-4 py-1.5 text-[0.8rem] font-semibold backdrop-blur">
+      <div className="mobile-menubar relative z-40 flex shrink-0 items-center gap-4 border-b border-border bg-white/90 px-4 py-1.5 text-[0.8rem] font-semibold backdrop-blur">
         <span
-          className="h-3.5 w-3.5 shrink-0 rounded-full border-[1.5px] border-foreground bg-accent"
+          className="h-3.5 w-3.5 shrink-0 rounded-full border border-border bg-accent"
           aria-hidden
         />
         <span className="font-display tracking-tight">{personal.fullName}</span>
@@ -238,7 +238,7 @@ export function DeskShell({ children }: { children: React.ReactNode }) {
             </button>
           ))}
         </nav>
-        <span className="ml-auto flex items-center gap-3 font-mono text-[0.7rem] tracking-wide">
+        <span className="ml-auto flex items-center gap-3 text-[0.7rem]">
           <span className="hidden sm:inline">{today}</span>
           <span className="tabular-nums">{clock || "--:--:--"}</span>
         </span>
@@ -263,31 +263,31 @@ export function DeskShell({ children }: { children: React.ReactNode }) {
           }`}
         >
           {/* titlebar with working traffic lights */}
-          <div className="flex shrink-0 items-center gap-3 border-b-2 border-foreground bg-secondary px-3 py-2">
+          <div className="flex shrink-0 items-center gap-3 border-b border-border bg-secondary px-3 py-2">
             <span className="flex gap-1.5">
               <button
                 type="button"
                 onClick={() => setClosed(true)}
                 aria-label="Close the portfolio window"
-                className="h-3.5 w-3.5 rounded-full border-[1.5px] border-foreground bg-accent transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-[900px]:hidden"
+                className="h-3.5 w-3.5 rounded-full border border-border bg-accent transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-[900px]:hidden"
               />
               {/* Phones: closing the whole site from a 14px dot was a trap, so the
                   dot stays as decoration only, like its two neighbours. */}
-              <span aria-hidden className="hidden h-3.5 w-3.5 rounded-full border-[1.5px] border-foreground bg-accent max-[900px]:block" />
+              <span aria-hidden className="hidden h-3.5 w-3.5 rounded-full border border-border bg-accent max-[900px]:block" />
               <button
                 type="button"
                 onClick={() => setMinimised(true)}
                 aria-label="Minimise the window"
-                className="h-3.5 w-3.5 rounded-full border-[1.5px] border-foreground bg-[#FFC64B] transition-transform hover:scale-110 max-[900px]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="h-3.5 w-3.5 rounded-full border border-border bg-[#FFC64B] transition-transform hover:scale-110 max-[900px]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               />
               <button
                 type="button"
                 onClick={() => setMaximised((v) => !v)}
                 aria-label={maximised ? "Restore window size" : "Maximise window"}
-                className="h-3.5 w-3.5 rounded-full border-[1.5px] border-foreground bg-[#4CD07D] transition-transform hover:scale-110 max-[900px]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="h-3.5 w-3.5 rounded-full border border-border bg-[#4CD07D] transition-transform hover:scale-110 max-[900px]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               />
             </span>
-            <p className="mx-auto font-mono text-[0.7rem] font-semibold tracking-wide">
+            <p className="mx-auto text-[0.7rem] font-semibold">
               {personal.fullName}{" "}
               <span className="text-muted-foreground">· portfolio</span>
             </p>
@@ -315,9 +315,9 @@ export function DeskShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setClosed(false)}
-            className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-xl border-2 border-foreground bg-white/95 px-6 py-5 text-center shadow-[6px_7px_0_0_hsl(var(--foreground))] transition-transform hover:-translate-y-[calc(50%+3px)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border bg-white/95 px-6 py-5 text-center transition-transform hover:-translate-y-[calc(50%+3px)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <span className="block font-display text-xl font-bold">Reopen portfolio</span>
+            <span className="block font-display text-xl font-semibold">Reopen portfolio</span>
             <span className="mt-1 block font-hand text-lg text-accent">
               window closed, click to bring it back
             </span>
@@ -327,7 +327,7 @@ export function DeskShell({ children }: { children: React.ReactNode }) {
         {/* ---------------- dock ---------------- */}
         <div className="mobile-dock absolute bottom-0 left-0 right-0 z-[60] flex justify-center px-3 pb-3 max-[900px]:fixed max-[900px]:z-40">
           <div
-            className="mobile-dock-row no-scrollbar flex max-w-full gap-2.5 overflow-x-auto rounded-2xl border-2 border-foreground bg-white/90 p-2.5 shadow-[6px_7px_0_0_hsl(var(--foreground))] backdrop-blur"
+            className="mobile-dock-row no-scrollbar flex max-w-full gap-2.5 overflow-x-auto rounded-2xl border border-border bg-white/90 p-2.5 backdrop-blur"
             role="toolbar"
             aria-label="Jump to a section"
           >
@@ -338,7 +338,7 @@ export function DeskShell({ children }: { children: React.ReactNode }) {
                 data-label={d.label}
                 onClick={() => jump(d.id)}
                 aria-current={active === d.id ? "true" : undefined}
-                className={`desk-tile relative grid h-12 w-12 shrink-0 place-items-center rounded-xl border-2 border-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                className={`desk-tile relative grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   active === d.id ? "bg-secondary" : "bg-background"
                 }`}
               >

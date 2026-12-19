@@ -10,9 +10,9 @@ const config: Config = {
   theme: {
     container: {
       center: true,
-      padding: "1.5rem",
+      padding: "1.25rem",
       screens: {
-        "2xl": "1200px",
+        "2xl": "1440px",
       },
     },
     extend: {
@@ -22,7 +22,7 @@ const config: Config = {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
-        // The one accent: soft pink.
+        // The one accent: muted terracotta.
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
@@ -54,14 +54,15 @@ const config: Config = {
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) + 2px)",
-        sm: "calc(var(--radius) + 4px)",
+        md: "calc(var(--radius) - 4px)",
+        sm: "calc(var(--radius) - 8px)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
-        hand: ["var(--font-hand)", "cursive"],
+        // Handwritten accents (margin notes, wall stickers). Used sparingly.
+        hand: ["var(--font-hand)", "ui-rounded", "cursive"],
       },
       keyframes: {
         "accordion-down": {

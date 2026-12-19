@@ -13,7 +13,7 @@ const Command = React.forwardRef<
   <CommandPrimitive
     ref={ref}
     className={cn(
-      "flex h-full w-full flex-col overflow-hidden rounded-[2px] bg-popover text-popover-foreground",
+      "flex h-full w-full flex-col overflow-hidden rounded-lg bg-popover text-popover-foreground",
       className
     )}
     {...props}
@@ -95,7 +95,7 @@ const CommandItem = React.forwardRef<
   <CommandPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-pointer select-none items-center gap-2 rounded-[2px] px-2 py-2.5 text-sm outline-none data-[selected=true]:bg-secondary data-[selected=true]:text-foreground data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50",
+      "relative flex cursor-pointer select-none items-center gap-2 rounded-lg px-2 py-2.5 text-sm outline-none data-[selected=true]:bg-secondary data-[selected=true]:text-foreground data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50",
       className
     )}
     {...props}
@@ -109,7 +109,7 @@ const CommandShortcut = ({
 }: React.HTMLAttributes<HTMLSpanElement>) => (
   <span
     className={cn(
-      "ml-auto rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs tracking-widest text-muted-foreground",
+      "ml-auto rounded border border-border bg-muted px-1.5 py-0.5 text-xs text-muted-foreground",
       className
     )}
     {...props}

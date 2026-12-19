@@ -49,15 +49,15 @@ function StatBlock({
   return (
     <div
       className={cn(
-        "border-2 border-foreground/15 bg-card p-4",
+        "border border-border bg-card p-4 overflow-hidden rounded-[20px]",
         inline ? "flex items-center gap-3 sm:block sm:text-center" : "text-center",
       )}
     >
       <Icon className={cn("h-4 w-4 shrink-0 text-accent", inline ? "sm:mx-auto" : "mx-auto")} />
-      <p className={cn("font-display text-2xl font-bold tracking-tight", inline ? "sm:mt-2" : "mt-2")}>
+      <p className={cn("font-display text-2xl font-semibold tracking-tight", inline ? "sm:mt-2" : "mt-2")}>
         {value}
       </p>
-      <p className={cn("font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground", inline ? "sm:mt-0.5" : "mt-0.5")}>
+      <p className={cn("text-xs text-muted-foreground", inline ? "sm:mt-0.5" : "mt-0.5")}>
         {label}
       </p>
     </div>
@@ -70,7 +70,7 @@ function MonthDetail({ m }: { m: AmbassadorMonth }) {
   return (
     <div className="max-h-[80vh] overflow-y-auto pr-1">
       <p className="eyebrow text-accent">{m.month}</p>
-      <DialogTitle className="mt-3 font-display text-2xl font-bold">
+      <DialogTitle className="mt-3 font-display text-2xl font-semibold">
         {m.title || "Details coming soon"}
       </DialogTitle>
 
@@ -129,7 +129,7 @@ function MonthDetail({ m }: { m: AmbassadorMonth }) {
             {gallery.map((src) => (
               <div
                 key={src}
-                className="relative aspect-[4/3] overflow-hidden border-2 border-foreground/15 bg-muted"
+                className="relative aspect-[4/3] overflow-hidden border border-border bg-muted overflow-hidden rounded-[20px]"
               >
                 <Image
                   src={src}
@@ -145,7 +145,7 @@ function MonthDetail({ m }: { m: AmbassadorMonth }) {
       )}
 
       {!hasData(m) && gallery.length === 0 && (
-        <p className="mt-5 border-2 border-dashed border-foreground/20 p-4 text-center font-mono text-sm text-muted-foreground">
+        <p className="mt-5 border border-dashed border-border p-4 text-center text-sm text-muted-foreground overflow-hidden rounded-[20px]">
           This month has not been written up yet.
         </p>
       )}
@@ -205,7 +205,7 @@ export function Ambassador() {
   };
 
   return (
-    <section id="ambassador" className="container scroll-mt-20 py-24">
+    <section id="ambassador" className="container scroll-mt-28 py-12 sm:py-16">
       <SectionHeading
         index="06"
         eyebrow={ambassador.org}
@@ -215,7 +215,7 @@ export function Ambassador() {
 
       {/* Cumulative totals, only once there is something to total */}
       {(totals.participants > 0 || totals.signups > 0) && (
-        <div className="mx-auto mt-10 grid max-w-2xl grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
+        <div className="mt-10 grid max-w-2xl grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
           <StatBlock
             inline
             icon={Users}
@@ -240,7 +240,7 @@ export function Ambassador() {
           onClick={() => slide(-1)}
           disabled={atStart}
           aria-label="Previous months"
-          className="absolute -left-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center border-2 border-foreground bg-background transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-0 sm:flex"
+          className="absolute -left-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center border border-border bg-background transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-0 sm:flex rounded-full"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -248,7 +248,7 @@ export function Ambassador() {
           onClick={() => slide(1)}
           disabled={atEnd}
           aria-label="Next months"
-          className="absolute -right-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center border-2 border-foreground bg-background transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-0 sm:flex"
+          className="absolute -right-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center border border-border bg-background transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-0 sm:flex rounded-full"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -262,12 +262,11 @@ export function Ambassador() {
               key={m.month}
               data-card
               onClick={() => setOpen(m)}
-              whileHover={{ y: -4 }}
               initial={inWindow ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.4, delay: (i % 4) * 0.05 }}
-              className="group w-[240px] shrink-0 snap-start border-2 border-foreground/15 bg-card text-left transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:w-[260px]"
+              className="group w-[240px] shrink-0 snap-start border border-border bg-card text-left transition-colors hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:w-[260px] overflow-hidden rounded-[20px]"
             >
               {/* Highlight photo */}
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary">
@@ -284,7 +283,7 @@ export function Ambassador() {
                     <ImageIcon className="h-7 w-7 text-foreground/30" />
                   </div>
                 )}
-                <span className="absolute left-0 top-0 bg-foreground px-2 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-background">
+                <span className="absolute left-0 top-0 bg-foreground px-2 py-1 text-xs text-background">
                   {m.month}
                 </span>
               </div>
@@ -296,7 +295,7 @@ export function Ambassador() {
                 </p>
 
                 {(m.participants > 0 || m.signups > 0) && (
-                  <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+                  <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
                     {m.participants > 0 && (
                       <span className="inline-flex items-center gap-1">
                         <Users className="h-3 w-3 text-accent" />
@@ -312,7 +311,7 @@ export function Ambassador() {
                   </div>
                 )}
 
-                <span className="mt-3 block font-mono text-[0.65rem] font-semibold uppercase tracking-widest text-accent opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="mt-3 block text-xs font-semibold text-accent opacity-0 transition-opacity group-hover:opacity-100">
                   Tap for the full month
                 </span>
               </div>
@@ -320,7 +319,7 @@ export function Ambassador() {
           ))}
         </div>
 
-        <p className="mt-3 text-center font-mono text-xs text-muted-foreground sm:hidden">
+        <p className="mt-3 text-center text-xs text-muted-foreground sm:hidden">
           Swipe to see more months
         </p>
       </div>

@@ -36,15 +36,15 @@ function SocialCard({
   return (
     <button
       onClick={onClick}
-      className="group flex w-full items-center gap-4 border-2 border-foreground/15 bg-card p-5 text-left transition-all hover:border-foreground hover:shadow-hard"
+      className="group flex w-full items-center gap-4 border border-border bg-card p-5 text-left transition-all hover:border-border overflow-hidden rounded-[20px]"
     >
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-foreground/25 bg-secondary text-accent">
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-border bg-secondary text-accent rounded-full">
         <Icon className="h-6 w-6" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="flex items-center gap-1 font-display text-base font-bold">
+        <p className="flex items-center gap-1 font-display text-base font-semibold">
           {title}
-          <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform" />
         </p>
         <p className="text-sm text-muted-foreground">{description}</p>
       </div>
@@ -106,10 +106,10 @@ export function Contact() {
   };
 
   const inputCls =
-    "w-full rounded-[2px] border-2 border-foreground/20 bg-background px-3 py-2.5 text-sm outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/30";
+    "min-h-11 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/30";
 
   return (
-    <section id="contact" className="container scroll-mt-20 py-24">
+    <section id="contact" className="container scroll-mt-28 py-12 sm:py-16">
       <SectionHeading
         index="11"
         eyebrow="Contact"
@@ -120,7 +120,7 @@ export function Contact() {
       {/* [&>*]:min-w-0 lets each column shrink below its widest unbreakable
           string (the email address), which otherwise pushed the whole column
           past the window edge on phones. */}
-      <div className="mx-auto mt-12 grid max-w-5xl gap-8 lg:grid-cols-2 [&>*]:min-w-0">
+      <div className="mt-12 grid max-w-5xl gap-8 lg:grid-cols-2 [&>*]:min-w-0">
         {/* Left: socials + info */}
         <div className="space-y-4">
           <Reveal>
@@ -144,12 +144,12 @@ export function Contact() {
             <Card className="p-5">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 flex-1 items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-foreground/25 bg-secondary text-accent">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-border bg-secondary text-accent rounded-full">
                     <Mail className="h-6 w-6" />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-display text-base font-bold">Email</p>
-                    <p className="truncate font-mono text-xs text-muted-foreground">
+                    <p className="font-display text-base font-semibold">Email</p>
+                    <p className="truncate text-xs text-muted-foreground">
                       {personal.email}
                     </p>
                   </div>
@@ -166,7 +166,7 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={0.15}>
-            <div className="flex flex-wrap gap-4 px-1 font-mono text-xs text-muted-foreground">
+            <div className="flex flex-wrap gap-4 px-1 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-accent" />
                 {personal.location}
@@ -194,7 +194,7 @@ export function Contact() {
             <form onSubmit={onSubmit} noValidate className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="name" className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider">
+                  <label htmlFor="name" className="mb-1.5 block text-xs font-semibold">
                     Name
                   </label>
                   <input id="name" name="name" className={inputCls} placeholder="Your name" />
@@ -203,7 +203,7 @@ export function Contact() {
                   )}
                 </div>
                 <div>
-                  <label htmlFor="email" className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider">
+                  <label htmlFor="email" className="mb-1.5 block text-xs font-semibold">
                     Email
                   </label>
                   <input
@@ -219,7 +219,7 @@ export function Contact() {
                 </div>
               </div>
               <div>
-                <label htmlFor="subject" className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider">
+                <label htmlFor="subject" className="mb-1.5 block text-xs font-semibold">
                   Subject
                 </label>
                 <input
@@ -233,7 +233,7 @@ export function Contact() {
                 )}
               </div>
               <div>
-                <label htmlFor="message" className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider">
+                <label htmlFor="message" className="mb-1.5 block text-xs font-semibold">
                   Message
                 </label>
                 <textarea

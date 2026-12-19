@@ -105,7 +105,7 @@ function ProjectIcon({
           selected ? selectedRing : ""
         }`}
       >
-        <span className="flex gap-[3px] border-b-2 border-foreground bg-secondary px-1.5 py-1" aria-hidden>
+        <span className="flex gap-[3px] border-b border-border bg-secondary px-1.5 py-1" aria-hidden>
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           <span className="h-1.5 w-1.5 rounded-full bg-[#FFC64B]" />
           <span className="h-1.5 w-1.5 rounded-full bg-[#4CD07D]" />
@@ -139,7 +139,7 @@ function FolderIcon({
       className={iconButton}
     >
       <span
-        className={`relative block h-14 w-16 transition-transform group-hover:-translate-y-0.5 ${
+        className={`relative block h-14 w-16 transition-transform ${
           selected ? `rounded-lg ${selectedRing}` : ""
         }`}
         aria-hidden
@@ -202,7 +202,7 @@ export function DesktopIcons({ onOpen }: { onOpen: (id: string) => void }) {
 /* ----------------------------------------------------------- window frame */
 
 const dotClass =
-  "h-3.5 w-3.5 rounded-full border-[1.5px] border-foreground transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "h-3.5 w-3.5 rounded-full border border-border transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /**
  * The window itself: title bar with traffic lights, dragging, maximising,
@@ -308,7 +308,7 @@ function DeskWindow({
         onDoubleClick={(e) => {
           if (!(e.target as HTMLElement).closest("button, a")) setMaximised((v) => !v);
         }}
-        className={`flex shrink-0 select-none items-center gap-3 border-b-2 border-foreground bg-secondary px-3 py-2 ${
+        className={`flex shrink-0 select-none items-center gap-3 border-b border-border bg-secondary px-3 py-2 ${
           maximised ? "" : dragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
@@ -323,7 +323,7 @@ function DeskWindow({
             className={`${dotClass} bg-[#4CD07D]`}
           />
         </span>
-        <p className="mx-auto min-w-0 truncate font-mono text-[0.7rem] font-semibold tracking-wide">
+        <p className="mx-auto min-w-0 truncate text-[0.7rem] font-semibold">
           {title}
           {subtitle && <span className="text-muted-foreground"> · {subtitle}</span>}
         </p>
@@ -336,7 +336,7 @@ function DeskWindow({
 }
 
 const titleLinkClass =
-  "inline-flex shrink-0 items-center gap-1 rounded-sm font-mono text-[0.65rem] font-semibold uppercase tracking-widest text-foreground/70 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex shrink-0 items-center gap-1 rounded-sm text-xs font-semibold text-foreground/70 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /* ---------------------------------------------------------- window bodies */
 
@@ -449,7 +449,7 @@ function FolderBody({ onOpenItem }: { onOpenItem: (id: string) => void }) {
                     isSel ? "bg-secondary" : "hover:bg-secondary/60"
                   }`}
                 >
-                  <span className="relative block aspect-[4/3] w-full overflow-hidden rounded border-2 border-foreground bg-white">
+                  <span className="relative block aspect-[4/3] w-full overflow-hidden rounded border border-border bg-white">
                     <AwardThumb item={item} sizes="160px" />
                   </span>
                   <span
@@ -466,7 +466,7 @@ function FolderBody({ onOpenItem }: { onOpenItem: (id: string) => void }) {
         </ul>
       </div>
       {/* status bar, like a real file browser */}
-      <p className="shrink-0 border-t-2 border-foreground/20 bg-secondary/60 px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+      <p className="shrink-0 border-t border-border bg-secondary/60 px-3 py-1.5 text-xs text-muted-foreground">
         {wallItems.length} items · double-click to open
       </p>
     </>
@@ -479,10 +479,10 @@ function AwardBody({ item }: { item: WallItem }) {
       <div className="relative min-h-0 flex-1 bg-foreground/90">
         <AwardThumb item={{ ...item, imageContain: true }} sizes="760px" />
       </div>
-      <div className="shrink-0 border-t-2 border-foreground bg-white px-5 py-4">
-        <p className="font-display text-lg font-bold leading-tight">{item.label}</p>
+      <div className="shrink-0 border-t border-border bg-white px-5 py-4">
+        <p className="font-display text-lg font-semibold leading-tight">{item.label}</p>
         {item.caption && (
-          <p className="mt-1 font-mono text-[0.7rem] uppercase leading-relaxed tracking-wider text-muted-foreground">
+          <p className="mt-1 text-[0.7rem] leading-relaxed text-muted-foreground">
             {item.caption}
           </p>
         )}

@@ -44,7 +44,7 @@ export function TrophyCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, delay: index * 0.06, ease: "easeOut" }}
-      className="group relative flex h-full w-[260px] shrink-0 snap-center flex-col border-2 border-foreground/15 bg-card transition-all hover:border-foreground hover:shadow-hard sm:w-[280px]"
+      className="group relative flex h-full w-[260px] shrink-0 snap-center flex-col border border-border bg-card transition-all hover:border-border sm:w-[280px] overflow-hidden rounded-[20px]"
     >
       {image ? (
         // Image-on-top: photo or certificate; certificates use contain so
@@ -53,7 +53,7 @@ export function TrophyCard({
           href={image}
           target="_blank"
           rel="noopener noreferrer"
-          className="relative block aspect-[16/10] w-full overflow-hidden border-b-2 border-foreground/15 bg-white"
+          className="relative block aspect-[16/10] w-full overflow-hidden border-b border-border bg-white"
           title="Open full image"
         >
           <Image
@@ -65,22 +65,22 @@ export function TrophyCard({
               imageContain ? "object-contain" : "object-cover"
             }`}
           />
-          <div className="absolute bottom-2 left-2 flex h-9 w-9 items-center justify-center border-2 border-foreground bg-background text-accent">
+          <div className="absolute bottom-2 left-2 flex h-9 w-9 items-center justify-center border border-border bg-background text-accent rounded-full">
             <Icon className="h-4 w-4" />
           </div>
         </a>
       ) : (
-        <div className="m-5 flex h-12 w-12 items-center justify-center border-2 border-foreground/30 bg-secondary text-accent">
+        <div className="m-5 flex h-12 w-12 items-center justify-center border border-border bg-secondary text-accent rounded-full">
           <Icon className="h-6 w-6" />
         </div>
       )}
 
       <div className={cn("flex flex-1 flex-col p-5", image && "pt-4")}>
-        <h3 className="font-display text-base font-bold leading-snug">
+        <h3 className="font-display text-base font-semibold leading-snug">
           {title}
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">{issuer}</p>
-        <p className="mt-auto pt-3 font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+        <p className="mt-auto pt-3 text-xs font-semibold text-accent">
           {date}
         </p>
       </div>

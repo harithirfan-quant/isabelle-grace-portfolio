@@ -9,10 +9,10 @@ export default function NotFound() {
   return (
     <main className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-6">
       <div className="max-w-md text-center">
-        <p className="font-display text-8xl font-bold tracking-tight">
+        <p className="font-display text-8xl font-semibold tracking-tight">
           404<span className="text-accent">.</span>
         </p>
-        <h1 className="mt-4 font-display text-2xl font-bold">
+        <h1 className="mt-4 font-display text-2xl font-semibold">
           This page took an early exit
         </h1>
         <p className="mt-3 text-muted-foreground">
