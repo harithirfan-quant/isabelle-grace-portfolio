@@ -1,0 +1,19 @@
+# Keep the build context small and free of secrets.
+.git
+.github
+.vercel
+.next
+out
+node_modules
+npm-debug.log*
+.env
+.env.*
+!.env.example
+.DS_Store
+*.pem
+.claude
+coverage
+Dockerfile
+.dockerignore
+sketches
+docs
