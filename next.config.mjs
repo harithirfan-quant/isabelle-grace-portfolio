@@ -13,13 +13,19 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  // Self-contained server in .next/standalone, used by the Dockerfile (Coolify).
+  output: "standalone",
   reactStrictMode: true,
   images: {
     // EDIT THIS: add remote image domains here if you host avatar/screenshots externally
     remotePatterns: [],
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      // Same as vercel.json, so the header stays when the site runs outside Vercel.
+      { source: "/resume.pdf", headers: [{ key: "Cache-Control", value: "public, max-age=3600, must-revalidate" }] },
+    ];
   },
 };
 
